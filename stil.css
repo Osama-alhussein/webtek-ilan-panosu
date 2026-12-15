@@ -129,6 +129,40 @@ main > section {
   color: var(--metin-soluk);
 }
 
+/* ---------- İlan ızgarası (Adım 4) ---------- */
+/* repeat(auto-fit, minmax(...)): sütun sayısı genişliğe göre kendiliğinden belirlenir.
+   min(100%, 17rem): çok dar ekranda bile kart, kapsayıcıdan taşmaz. */
+#ilanlar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--bosluk);
+}
+
+#ilanlar > li {
+  min-width: 0;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  box-shadow: var(--golge);
+}
+
+#ilanlar h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--ana);
+}
+
+#ilanlar p {
+  margin: 0;
+  color: var(--metin-soluk);
+}
+
 /* ---------- Başvuru formu ---------- */
 form {
   max-width: 36rem;
