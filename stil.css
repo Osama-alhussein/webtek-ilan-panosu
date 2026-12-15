@@ -14,6 +14,7 @@
   --metin-soluk: hsl(var(--ton) 12% 40%);
   --cizgi: hsl(var(--ton) 20% 84%);
   --beyaz: hsl(0 0% 100%);
+  --hata: hsl(0 65% 38%);
 
   --yaricap: 0.5rem;
   --bosluk: 1rem;
@@ -127,6 +128,12 @@ main > section {
 
 [role="status"] {
   color: var(--metin-soluk);
+}
+
+/* ---------- Durum iletisi (Adım 5): data-durum değerine göre ---------- */
+#durum[data-durum="hata"] {
+  font-weight: 600;
+  color: var(--hata);
 }
 
 /* ---------- İlan ızgarası (Adım 4) ---------- */
