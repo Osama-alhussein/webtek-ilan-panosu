@@ -7,6 +7,7 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let yuklendi = false; // veri başarıyla geldi mi? (süzgeç, hata/yükleniyor durumunu bozmasın)
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -44,6 +45,31 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+// Büyük/küçük harf farkını Türkçe kurallarıyla yok sayar. Her iki taraf da aynı
+// işlemden geçer; "ı" ile "i" eşitlenir ki "SISTEM" yazan da "Sistem"i bulabilsin.
+function kucult(metin) {
+  return metin.toLocaleLowerCase("tr").replace(/ı/g, "i");
+}
+
+// Seçili alan VE arama metni birlikte uygulanır; ilan ikisine de uyuyorsa kalır.
+function filtrele() {
+  const alan = $("#alan").value;                    // "" = Tüm alanlar
+  const aranan = kucult($("#arama").value.trim());  // "" her metinde bulunur
+
+  return ilanlar.filter((ilan) => {
+    const alanUygun = alan === "" || ilan.alan === alan;
+    const metinUygun =
+      kucult(ilan.pozisyon).includes(aranan) || kucult(ilan.firma).includes(aranan);
+    return alanUygun && metinUygun;
+  });
+}
+
+// Denetimler değişince çalışır. Veri gelmediyse (yükleniyor ya da hata) dokunmaz.
+function suzgec() {
+  if (!yuklendi) return;
+  ciz(filtrele());
+}
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -57,10 +83,14 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
 
-    ciz(ilanlar);
+    ciz(filtrele()); // 6. adım: ilanları doğrudan değil, süzgeçten geçirerek çiz
+    yuklendi = true;
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
+
+$("#alan").addEventListener("change", suzgec);
+$("#arama").addEventListener("input", suzgec);
 
 baslat();

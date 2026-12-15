@@ -136,6 +136,19 @@ main > section {
   color: var(--hata);
 }
 
+/* ---------- Süzgeç ve arama (Adım 6) ---------- */
+.suzgec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk);
+  margin-bottom: var(--bosluk);
+}
+
+.suzgec > div {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
 /* ---------- İlan ızgarası (Adım 4) ---------- */
 /* repeat(auto-fit, minmax(...)): sütun sayısı genişliğe göre kendiliğinden belirlenir.
    min(100%, 17rem): çok dar ekranda bile kart, kapsayıcıdan taşmaz. */
@@ -194,6 +207,7 @@ input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="url"],
+input[type="search"],
 select {
   display: block;
   width: 100%;
