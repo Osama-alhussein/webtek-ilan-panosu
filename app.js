@@ -4,10 +4,43 @@
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
 
+const ANAHTAR = "basvuracaklarim"; // localStorage anahtarı (değiştirmeyin)
+
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
 let yuklendi = false; // veri başarıyla geldi mi? (süzgeç, hata/yükleniyor durumunu bozmasın)
+
+// ---------- Başvuracaklarım (Adım 7) ----------
+// localStorage yalnızca metin saklar; bu yüzden sayı dizisi JSON metnine çevrilir.
+function oku() {
+  try {
+    const ham = localStorage.getItem(ANAHTAR);            // örn. "[2,7]" ya da null
+    const dizi = ham === null ? [] : JSON.parse(ham);     // metin -> dizi
+    if (!Array.isArray(dizi)) return [];
+    return dizi.map(Number).filter(Number.isFinite);      // yalnızca geçerli sayılar kalsın
+  } catch {
+    return []; // bozuk JSON ya da localStorage erişilemiyor: boş liste ile devam et
+  }
+}
+
+function kaydet() {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify(secili)); // dizi -> metin, örn. "[2,7]"
+  } catch {
+    // Depolama dolu ya da kapalıysa sayfa çalışmaya devam eder (liste yalnızca bu oturumda tutulur).
+  }
+}
+
+let secili = oku(); // kayıtlı ilan kimlikleri (sayı dizisi)
+
+function dugmeMetni(id) {
+  return secili.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
+
+function sayacGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${secili.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -34,7 +67,13 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.textContent = dugmeMetni(Number(ilan.id));
+  dugme.setAttribute("aria-pressed", String(secili.includes(Number(ilan.id))));
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -70,6 +109,23 @@ function suzgec() {
   ciz(filtrele());
 }
 
+// Olay delegasyonu: tek dinleyici #ilanlar üzerinde durur. Süzgeç kartları yeniden
+// çizse bile dinleyici kaybolmaz, bu yüzden görünen her kartın düğmesi çalışır.
+function listeDegistir(olay) {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.closest(".kart").dataset.id); // dataset değeri metindir -> sayıya çevir
+  const konum = secili.indexOf(id);
+  if (konum === -1) secili.push(id);
+  else secili.splice(konum, 1);
+
+  kaydet();
+  dugme.textContent = dugmeMetni(id);
+  dugme.setAttribute("aria-pressed", String(secili.includes(id)));
+  sayacGuncelle();
+}
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -92,5 +148,8 @@ async function baslat() {
 
 $("#alan").addEventListener("change", suzgec);
 $("#arama").addEventListener("input", suzgec);
+$("#ilanlar").addEventListener("click", listeDegistir);
+
+sayacGuncelle();
 
 baslat();

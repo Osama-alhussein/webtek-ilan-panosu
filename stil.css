@@ -149,6 +149,28 @@ main > section {
   min-width: 0;
 }
 
+/* ---------- Bölüm başlığı ve sayaç (Adım 7) ---------- */
+.baslik-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: var(--bosluk);
+}
+
+.baslik-satiri h2 {
+  margin: 0;
+}
+
+#liste-sayisi {
+  padding: 0.15rem 0.75rem;
+  font-weight: 600;
+  color: var(--ana);
+  background: var(--ana-acik);
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+}
+
 /* ---------- İlan ızgarası (Adım 4) ---------- */
 /* repeat(auto-fit, minmax(...)): sütun sayısı genişliğe göre kendiliğinden belirlenir.
    min(100%, 17rem): çok dar ekranda bile kart, kapsayıcıdan taşmaz. */
@@ -258,6 +280,23 @@ button {
 
 button:hover {
   background: var(--ana-koyu);
+}
+
+/* Kart düğmesi (Adım 7): kayıtlıyken içi boş, çerçeveli görünür */
+.basvur {
+  margin-top: 0.85rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+
+.basvur[aria-pressed="true"] {
+  color: var(--ana);
+  background: var(--yuzey);
+  border: 2px solid var(--ana);
+}
+
+.basvur[aria-pressed="true"]:hover {
+  background: var(--ana-acik);
 }
 
 /* ---------- Başvuru iletisi ---------- */
