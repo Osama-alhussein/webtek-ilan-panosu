@@ -1,0 +1,231 @@
+:root {
+  --ton: 214;
+  --ana: hsl(var(--ton) 60% 35%);
+}
+
+/* Diğer tasarım değişkenleri: hepsi aynı tondan türetilir */
+:root {
+  --ana-koyu: hsl(var(--ton) 60% 26%);
+  --ana-acik: hsl(var(--ton) 60% 95%);
+
+  --arka: hsl(var(--ton) 30% 97%);
+  --yuzey: hsl(0 0% 100%);
+  --metin: hsl(var(--ton) 25% 15%);
+  --metin-soluk: hsl(var(--ton) 12% 40%);
+  --cizgi: hsl(var(--ton) 20% 84%);
+  --beyaz: hsl(0 0% 100%);
+
+  --yaricap: 0.5rem;
+  --bosluk: 1rem;
+  --golge: 0 1px 3px hsl(var(--ton) 40% 20% / 0.12);
+  --yazi-tipi: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--metin);
+  background: var(--arka);
+}
+
+/* ---------- Başlıklar ---------- */
+h1,
+h2 {
+  color: var(--ana);
+  line-height: 1.25;
+  margin: 0 0 var(--bosluk);
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+/* ---------- Bağlantılar ---------- */
+a {
+  color: var(--ana);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ana-koyu);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ana);
+  outline-offset: 2px;
+}
+
+/* ---------- Üst bölüm ve gezinme ---------- */
+header {
+  background: var(--yuzey);
+  border-bottom: 1px solid var(--cizgi);
+  padding: var(--bosluk) 1.5rem;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  font-weight: 600;
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  border-bottom-color: var(--ana);
+}
+
+/* ---------- Ana içerik ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+main > section {
+  margin-bottom: 2.5rem;
+}
+
+[role="status"] {
+  color: var(--metin-soluk);
+}
+
+/* ---------- Başvuru formu ---------- */
+form {
+  max-width: 36rem;
+  padding: 1.5rem;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  box-shadow: var(--golge);
+}
+
+form div {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--metin);
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--ana);
+}
+
+/* Onay kutusu ve etiketi yan yana */
+form div:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.3rem;
+  accent-color: var(--ana);
+}
+
+form div:has(input[type="checkbox"]) label {
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+/* ---------- Düğme ---------- */
+button {
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--beyaz);
+  background: var(--ana);
+  border: 0;
+  border-radius: var(--yaricap);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--ana-koyu);
+}
+
+/* ---------- Başvuru iletisi ---------- */
+#basvuru-ileti:not(:empty) {
+  max-width: 36rem;
+  margin-top: var(--bosluk);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--ana);
+  background: var(--ana-acik);
+  border-left: 4px solid var(--ana);
+  border-radius: var(--yaricap);
+}
+
+/* ---------- Alt bilgi ---------- */
+footer {
+  padding: var(--bosluk) 1.5rem;
+  text-align: center;
+  color: var(--metin-soluk);
+  background: var(--yuzey);
+  border-top: 1px solid var(--cizgi);
+}
+
+footer p {
+  margin: 0;
+}
