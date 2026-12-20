@@ -1,77 +1,47 @@
 # Staj ve İş İlanı Panosu
 
-**Ders:** ISE-201 Web Teknolojileri
+**Ders:** ISE-201 Web Teknolojileri  
 **Öğrenci:** Osama Alhussein
 
-Bu proje, staj ve iş ilanlarını kart olarak listeleyen, alana ve metne göre süzen, ilgilenilen ilanları tarayıcıda saklayan ve başvuru formu içeren tek sayfalık bir web uygulamasıdır. Yalnızca HTML, CSS ve JavaScript kullanılmıştır; dış kütüphane yoktur.
+Staj ve iş ilanlarını kart olarak listeleyen, alana ve metne göre süzen, ilgilenilen ilanları tarayıcıda saklayan ve başvuru formu olan tek sayfalık bir sitedir. Yalnızca HTML, CSS ve JavaScript kullanıldı; sunucu ve dış kütüphane yoktur.
 
 ## Bağlantılar
 
 - **GitHub deposu:** https://github.com/Osama-alhussein/webtek-ilan-panosu
 - **GitHub Pages:** https://osama-alhussein.github.io/webtek-ilan-panosu/
 
-## Ödev adımları
+## Adımlar
 
-### Adım 0: Depo ve yayın
-GitHub'da herkese açık `webtek-ilan-panosu` deposu oluşturuldu ve GitHub Pages ile bir yayın adresi açıldı. İlk commit yalnızca bir başlık içeren `index.html` dosyasıdır; sonraki her adım ayrı bir commit olarak eklendi.
+**Adım 0:** GitHub'da herkese açık `webtek-ilan-panosu` deposunu açtım ve ilk commit olarak yalnızca bir başlık içeren `index.html` gönderdim. Pages'ten main dalını ve kök dizini seçerek siteyi yayına aldım.
 
-### Adım 1: Anlamsal iskelet
-`index.html` içinde `header`, `nav`, `main`, iki `section` (ilanlar ve başvuru) ve `footer` gibi anlamlı etiketler kullanıldı. Sayfa dili Türkçe (`lang="tr"`), karakter kodlaması UTF-8'dir; mobil görünüm için `viewport` etiketi vardır ve gezinme bağlantıları sayfadaki bölümlere gider.
+**Adım 1:** `header`, `nav`, `main`, iki `section` ve `footer` ile anlamsal bir iskelet kurdum; `lang="tr"`, `charset` ve `viewport` etiketlerini ekledim. İlanlar bölümüne `#durum` ve `#ilanlar` öğelerini koydum.
 
-### Adım 2: Başvuru formu
-Formda ad soyad, e-posta, cep telefonu, GitHub ya da CV bağlantısı, ilgi alanı ve onay kutusu bulunur; her alanın bir `label` etiketi vardır ve hepsi zorunludur. Doğrulama tarayıcının kendi kurallarıyla yapılır (`type="email"`, `type="url"` ve telefon için `pattern="05[0-9]{9}"`). `form.js`, geçerli bir gönderimde sayfayı yenilemez, "Başvurunuz alındı." iletisini gösterir ve formu sıfırlar; veriler bir sunucuya gönderilmez.
+**Adım 2:** Altı zorunlu alanı olan `#basvuru` formunu yaptım; doğrulamayı `required`, `type="email"`, `type="url"` ve telefon için `pattern="05[0-9]{9}"` ile tarayıcıya bıraktım. `form.js`, geçerli gönderimde sayfayı yenilemeden "Başvurunuz alındı." yazar ve formu temizler.
 
-### Adım 3: Tema
-`stil.css` içindeki renkler `--ton: 214` değerinden türetilir; ana renk `--ana: hsl(var(--ton) 60% 35%)` olarak tanımlıdır. Diğer renkler, aralıklar ve yazı tipi de CSS değişkenleriyle verilmiştir. Klavye odağı belirgin yapıldı ve hareketi azaltmayı tercih eden kullanıcılar için yumuşak kaydırma kapatıldı.
+**Adım 3:** `stil.css` içine `--ton: 214` yazdım ve ana rengi `--ana: hsl(var(--ton) 60% 35%)` ile bu tondan türettim. Başlıklar, bağlantılar ve düğmeler `--ana` rengini kullanır.
 
-### Adım 4: Duyarlı ilan ızgarası
-İlan kartları, `repeat(auto-fit, minmax(min(100%, 17rem), 1fr))` kuralıyla bir CSS Grid içinde yerleşir; sütun sayısı ekran genişliğine göre kendiliğinden değişir. Tarayıcı testinde 1200 piksel genişlikte 3 sütun, 375 piksel genişlikte 1 sütun görüldü ve yatay kaydırma oluşmadı.
+**Adım 4:** `#ilanlar` listesine `repeat(auto-fit, minmax(...))` ile CSS Grid verdim. Telefon genişliğinde tek sütun, geniş ekranda birden çok sütun olur.
 
-### Adım 5: İlanları veriden üretmek
-10 ilan (kimlik 1–10) `ilanlar.json` dosyasında tutulur. `app.js` bu dosyayı `fetch` ile okur ve her ilan için kartı `createElement` ve `textContent` ile oluşturur. Sayfa dört durumu ayrı ayrı gösterir: yükleniyor, ilan yok, hata ve veri geldi; yanıt başarısızsa hata iletisinde durum kodu da yazar.
+**Adım 5:** `app.js` içindeki iki boşluğu doldurdum (`response.ok` denetimi ve `await response.json()`) ve `ilanlar.json` dosyasına 9 ve 10 numaralı iki hayali ilan ekledim. `response.ok` ile isteğin başarılı olup olmadığını kontrol ettim; başarısız olduğunda hata durumu gösterilir. Sayfa `data-durum` ile yükleniyor, bos, hata ve veri durumlarını gösterir.
 
-### Adım 6: Süzgeç ve arama
-Alan listesi ve arama kutusu birlikte çalışır; bir ilan ikisine de uyuyorsa görünür. Arama pozisyon ve firma adında yapılır, büyük/küçük harf ayrımı yapmaz ve Türkçe i/ı farkını gözetir; örneğin "SISTEM" yazan kişi "Sistem" içeren ilanları da bulur.
+**Adım 6:** İlanların üstüne `#alan` seçim kutusu ve `#arama` arama kutusu ekledim. İkisi birlikte, pozisyon ve firma adında büyük/küçük harf fark etmeden süzer; sonuç yoksa durum `bos` olur.
 
-### Adım 7: Başvuracaklarım
-Her kartta "Listeme ekle" / "Listemden çıkar" düğmesi (`class="basvur"`) bulunur. Seçilen ilanların numaraları `localStorage` içinde `basvuracaklarim` anahtarıyla JSON dizisi olarak (örneğin `[2,7]`) saklanır, bu yüzden sayfa yenilense de liste korunur. İlanlar başlığının yanındaki `#liste-sayisi` alanı "Başvuracaklarım: 2" biçiminde sayıyı gösterir ve her ekleme ya da çıkarmada hemen güncellenir. Düğmeler için tek bir olay dinleyicisi `#ilanlar` üzerinde durur (olay delegasyonu), bu yüzden süzülmüş kartlarda da çalışır.
+**Adım 7:** Her karta `.basvur` düğmesi ekledim; seçilen ilan numaraları `localStorage` içinde `basvuracaklarim` anahtarıyla bir dizi olarak saklanır (örneğin `[2,7]`). `#liste-sayisi` seçilen ilan sayısını gösterir ve düğmeler için `#ilanlar` üzerinde tek bir olay dinleyicisi vardır.
 
-### Adım 8: Modüllere bölmek
-Veri getirme işi `veri.js` dosyasındaki `ilanlariGetir(adres)` işlevine taşındı; yanıt başarısızsa bu işlev durum kodlu bir hata fırlatır. `app.js`, işlevi dosyanın ilk satırındaki `import { ilanlariGetir } from "./veri.js";` ile kullanır ve `index.html` içinde `app.js` betiği `type="module"` ile yüklenir.
+**Adım 8:** Veri getirme kodunu `veri.js` içindeki `ilanlariGetir` işlevine taşıdım ve `app.js` başında `import` ile kullandım. `index.html` içinde `app.js` betiğini `type="module"` ile yükledim.
 
 ## Dosyalar
 
-| Dosya | Görevi |
-| --- | --- |
-| `index.html` | Sayfanın yapısı: ilan listesi, süzgeç ve başvuru formu |
-| `stil.css` | Tema, duyarlı düzen ve bileşen stilleri |
-| `app.js` | İlanları çizer, süzgeci ve "Başvuracaklarım" listesini yönetir (ES modülü) |
-| `veri.js` | `ilanlariGetir(adres)`: ilan verisini getirir ve hataları bildirir |
-| `form.js` | Başvuru formunun davranışı |
-| `ilanlar.json` | İlan verileri |
+`index.html` (sayfa yapısı), `stil.css` (tema ve düzen), `app.js` (ilanları çizer, süzgeç ve liste), `veri.js` (ilan verisini getirir), `form.js` (başvuru formu), `ilanlar.json` (ilan verileri).
 
-## Çalıştırma
+Sayfa `fetch` ve ES modülleri kullandığı için çift tıklayarak (`file://`) açılınca çalışmaz; VS Code'da Live Server ile açın.
 
-Sayfa `fetch` ve ES modülleri kullandığı için dosyaya çift tıklayarak (`file://`) açıldığında çalışmaz. Projeyi VS Code'da **Live Server** eklentisiyle ya da herhangi bir yerel sunucuyla açın; GitHub Pages üzerinde ayrıca bir ayar gerekmez.
+## Yapay zekâ kullanımı
 
-## Doğrulama
+Bu projede ChatGPT (OpenAI) ve Claude (Anthropic) araçlarından yararlandım.
 
-Uygulama, yerel bir HTTP sunucusunda otomatik bir tarayıcı testiyle (başsız Chromium) denendi; testte depodaki son kodla aynı dosyalar kullanıldı (altbilgideki metin dışında). Bu testte şunlar kontrol edildi:
-
-- 10 ilanın yüklenmesi ve dört durum: yükleniyor, ilan yok (boş liste), hata (404, bozuk JSON ve bağlantı hatası) ve veri geldi.
-- Alan süzgeci, büyük/küçük harfe ve Türkçe i/ı farkına duyarlı olmayan arama ve ikisinin birlikte kullanımı.
-- İlan ekleme ve çıkarma, düğme metinleri, sayacın anında güncellenmesi ve listenin sayfa yenilendikten sonra korunması.
-- Formun geçerli verilerle gönderilmesi ve geçersiz verilerin (boş alan, hatalı e-posta, hatalı telefon, hatalı bağlantı, seçilmeyen alan, işaretlenmeyen onay) reddedilmesi.
-- 1200 ve 375 piksel genişlikte düzen; sayfanın konsolunda hata ve başarısız ağ isteği çıkmaması; erişilebilirlik aracı axe-core'un ihlal bulmaması.
-
-Şunlar denenmedi: Chromium dışındaki tarayıcılar, gerçek mobil cihazlar, ekran okuyucular, VS Code Live Server eklentisinin kendisi (eşdeğer bir yerel sunucu kullanıldı) ve GitHub Pages üzerindeki yayın sürümünün tarayıcıda çalışması.
-
-## Yapay zekâ araçlarının kullanımı
-
-Bu proje için **Claude** (Anthropic) kullanıldı. Bu bölüm yalnızca Claude'un yaptığı işleri anlatır.
-
-- **Adım 7 ve Adım 8:** Claude, bu iki adımın kodunu yazdı: düğme, `localStorage` listesi, olay delegasyonu ve sayaç (Adım 7); `veri.js`, `import` satırı ve `type="module"` değişikliği (Adım 8). Ayrıca `localStorage`, `JSON.stringify`, `JSON.parse`, `Number(...)`, `export`, `import` ve modül kapsamı konularını açıkladı.
-- **Adım 0–6:** Bu adımların kodu Claude'a hazır olarak verildi. Claude bu kodu değiştirmedi; yalnızca Adım 7 ve 8 için mevcut kodu inceledi ve üzerine ekleme yaptı.
-- **Test ve denetim:** Claude, uygulamayı kendi ortamında otomatik tarayıcı testleriyle denedi; proje dosyalarını, README'yi ve Git geçmişini salt okunur olarak denetledi. Test betikleri depoya eklenmedi.
-- **README:** Bu belgeyi Claude hazırladı.
-- **Git:** Claude hiçbir commit ya da push yapmadı; depoya yükleme işlemlerini öğrenci yaptı.
+- **ChatGPT:** Ödev gereksinimlerini anlamak, adımları planlamak ve HTML, CSS ve JavaScript kodlarının hazırlanması konusunda yardım almak için kullandım.
+- **Claude:** Proje kodlarını incelemek, olası hataları kontrol etmek ve otomatik tarayıcı testleri yapmak için kullandım.
+- **Test:** Claude tarafından yapılan otomatik tarayıcı testlerinde Chromium kullanıldı. Diğer tarayıcılar bu test kapsamında denenmedi.
+- **README:** Bu belgenin hazırlanmasında yapay zekâ araçlarından yararlandım.
+- **Git:** Commit ve push işlemlerini ben yaptım.
